@@ -1,104 +1,42 @@
-<h1 align="center" style="color: #4CAF50;">📚 Library Management System</h1>
+# Library Management
 
-<p align="center">
-  <b>A simple console-based Java application</b> to manage books, issue & return — perfect for small libraries or learning project.<br>
-  Built with ❤️ in Java | Eclipse Project
-</p>
+A library for the terminal, in Java. Students and teachers borrow books, admins run the shelves, and everything is saved in SQLite.
 
-<hr style="border: 1px solid #4CAF50;">
+[![CI](https://github.com/Athaher-Sayem/Library-Management/actions/workflows/ci.yml/badge.svg)](https://github.com/Athaher-Sayem/Library-Management/actions/workflows/ci.yml)
 
-<h2 style="color: #2196F3;">✨ Features</h2>
+## Run it
 
-<ul>
-  <li>Add new books (ID, Title, Author)</li>
-  <li>View all books with status (Available / Issued)</li>
-  <li>Issue book to student</li>
-  <li>Return book back to library</li>
-  <li>Easy menu-driven console interface</li>
-</ul>
+Needs Java 21 and Maven.
 
-<h2 style="color: #2196F3;">🛠️ Technologies</h2>
+```bash
+mvn package
+java -jar target/library.jar
+```
 
-<table>
-  <tr>
-    <th>Category</th>
-    <th>Details</th>
-  </tr>
-  <tr>
-    <td>Language</td>
-    <td>Java</td>
-  </tr>
-  <tr>
-    <td>IDE</td>
-    <td>Eclipse</td>
-  </tr>
-  <tr>
-    <td>Storage</td>
-    <td>In-memory (ArrayList)</td>
-  </tr>
-  <tr>
-    <td>Interface</td>
-    <td>Console (Scanner)</td>
-  </tr>
-</table>
+The first start asks you to create an admin. Data is kept in `library.db` in the current folder.
 
-<h2 style="color: #2196F3;">🚀 How to Run</h2>
+## Rules
 
-<ol>
-  <li>Clone the repo:<br>
-    <code>git clone https://github.com/Athaher-Sayem/Library-Management.git</code>
-  </li>
-  <li>Open in Eclipse:<br>
-    File → Import → Existing Projects into Workspace → Select folder
-  </li>
-  <li>Run:<br>
-    Right-click <code>Main.java</code> → Run As → Java Application
-  </li>
-  <li>Use menu:
-    <pre>
-=== Library Management System ===
-1. Add Book
-2. View All Books
-3. Issue Book
-4. Return Book
-5. Exit
-Enter choice: 
-    </pre>
-  </li>
-</ol>
+| | Student | Teacher |
+|---|---|---|
+| Loan time | 10 days | 60 days |
+| Books at once | 3 | 3 |
+| Late fine | 25 TK a day | 25 TK a day |
 
-<h2 style="color: #2196F3;">📝 Code Snippets</h2>
+- A person can have one copy of a book, and one of the 20 lockers.
+- A book cannot be deleted while somebody has a copy.
+- The ISBN is checked with its last digit, so typing mistakes are found.
+- Passwords are stored as salted hashes (PBKDF2).
 
-<h3>Main Menu (Main.java)</h3>
+## How it is built
 
-```java
-public static void main(String[] args) {
-    Scanner sc = new Scanner(System.in);
-    // Library / Book list object here...
+- `Library.java` holds every rule and never prints or reads the keyboard. That is why the tests can use it directly.
+- `Main.java` holds the menus.
+- Borrowing takes the database lock before it counts copies. A test lets two people race for the last copy and checks that one gets it.
+- Tests use a clock they can move forward, so fines are tested without waiting.
 
-    while (true) {
-        System.out.println("\n=== Library Management System ===");
-        System.out.println("1. Add Book");
-        System.out.println("2. View All Books");
-        System.out.println("3. Issue Book");
-        System.out.println("4. Return Book");
-        System.out.println("5. Exit");
-        System.out.print("Enter choice: ");
+The first version was one file of 993 lines that kept everything in memory, so all data was lost when it closed.
 
-        int choice = sc.nextInt();
-        sc.nextLine(); // clear buffer
+## Licence
 
-        switch (choice) {
-            case 1: addBook(sc); break;
-            case 2: viewBooks(); break;
-            case 3: issueBook(sc); break;
-            case 4: returnBook(sc); break;
-            case 5:
-                System.out.println("Thank you! Visit again.");
-                sc.close();
-                return;
-            default:
-                System.out.println("Invalid choice, try again.");
-        }
-    }
-}
+[MIT](LICENSE).
