@@ -1,0 +1,7 @@
+target/
+*.db
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
