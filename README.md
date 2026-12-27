@@ -36,3 +36,7 @@ The first start asks you to create an admin. Data is kept in `library.db` in the
 - Tests use a clock they can move forward, so fines are tested without waiting.
 
 The first version was one file of 993 lines that kept everything in memory, so all data was lost when it closed.
+
+## Licence
+
+[MIT](LICENSE).
