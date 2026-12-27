@@ -4,6 +4,21 @@ A library for the terminal, in Java. Students and teachers borrow books, admins 
 
 [![CI](https://github.com/Athaher-Sayem/Library-Management/actions/workflows/ci.yml/badge.svg)](https://github.com/Athaher-Sayem/Library-Management/actions/workflows/ci.yml)
 
+## How it fits together
+
+```mermaid
+flowchart TD
+    U[Student, teacher or admin] --> M[Main.java: menus]
+    M --> L[Library.java: every rule]
+    L --> B{Copy free and under 3 books?}
+    B -->|yes| O[Loan: 10 or 60 days]
+    B -->|no| X[Refused]
+    O --> R[Return]
+    R -->|late| F[Fine: 25 TK a day]
+    L --> D[(SQLite)]
+    T[Tests with a movable clock] --> L
+```
+
 ## Run it
 
 Needs Java 21 and Maven.
